@@ -39,7 +39,8 @@ Function.Call(Hash.SET_VEHICLE_MOD_KIT, vehicle.Handle, 0);
 ```
 
 If you do not do this, calling `SetMod()` on a vehicle will do nothing.
-**Note:** `vehicle.InstallModKit()` has been added since v2.6 so you can directly call it to install mod kits.
+
+**NOTE:** `vehicle.InstallModKit()` has been added since v2.6 so you can directly call it to install mod kits.
 
 #### 2. Find out the modIndex of the mod you want to apply
 
