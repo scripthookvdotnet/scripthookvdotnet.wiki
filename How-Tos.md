@@ -30,7 +30,7 @@ Development
 
 Quite a common thing to want to do is change the modifications _(bumpers, spoilers, engine upgrades, etc)_ on a vehicle.
 
-This can be achieved easily with the `vehicle.SetMod()` method, however there are a few things you need to do before you can use it.
+This can be achieved easily with the `vehicle.SetMod()` method, however, there are a few things you need to do before you can use it.
 
 #### 1. Call the native hash function "SET_VEHICLE_MOD_KIT" like so:
 
@@ -44,7 +44,7 @@ If you do not do this, calling `SetMod()` on a vehicle will do nothing.
 
 #### 2. Find out the modIndex of the mod you want to apply
 
-To do this, you'll need to go to an LS Customs in game, open the menu section for the mod you want to apply (eg. Bumpers) and count down the list to the mod you want **starting at zero**.
+To do this, you'll need to go to an LS Customs in-game, open the menu section for the mod you want to apply (eg. Bumpers) and count down the list to the mod you want **starting at zero**.
 
 ie. The second mod on the list will be number `1` when you call it in your code.
 
@@ -90,11 +90,11 @@ Before you can spawn a prop, you will first need to know the entity hash code fo
 
 [props.txt](http://ecb2.biz/releases/GTAV/lists/props.txt) lists most props in the game, while [objects.txt](http://ecb2.biz/releases/GTAV/lists/objects.txt) lists most objects in the game.
 
-You can search these lists by pressing `Ctrl + F` in your browser and typing something, like "fire" to find the Fire Extingisher.
+You can search these lists by pressing `Ctrl + F` in your browser and typing something, like "fire" to find the Fire Extinguisher.
 
 **Spawning the prop**
 
-To spawn the prop, you will need to first load its model. Then you can call `World.CreateProp` to create the required prop at a specified location and heading.
+To spawn the prop, you will need to first load its model. You can then call `World.CreateProp` to create the required prop at a specified location and heading.
 
 ```cs
 // Create a campfire model
@@ -155,7 +155,7 @@ ped.Task.AimAt(Game.Player.Character, 5000);
 ped.Task.FightAgainst(Game.Player.Character)
 ```
 
-There are many Tasks that peds can perform. Use intellisense to explore the list of `ped.Task.` items.
+There are many Tasks that peds can perform. Use IntelliSense to explore the list of `ped.Task.` items.
 
 ***
 
@@ -195,7 +195,7 @@ To teleport a player to a location, simply change the player's `Position` proper
 Game.Player.Character.Position = new Vector3(402.807f, 3175.139f, 53.14062f);
 ```
 
-_This also works for teleporting peds, vehicles and props._
+_This also works for teleporting peds, vehicles, and props._
 
 ***
 
@@ -213,19 +213,19 @@ _Todo_
 
 ## Calling native C++ Hash functions
 
-Sometimes the C# scripthook will not directly support something that you want to do. In this circumstance, you'll need to call the native C++ hash function to do this yourself.
+Sometimes the C# scripthook will not directly support something you want to do. In this circumstance, you'll need to call the native C++ hash function to do this yourself.
 
 For example, the `Vehicle` object does not currently have a `Radio` property to allow you to change the radio station or enable/disable the radio.
 
-To do this you will need to use the `Function.Call()` method passing in the hash code and the parameters.
+To do this you will need to use the `Function.Call()` method, passing in the hash code and the parameters.
 
-To find out what the hash value is and the parameters you need, take a look at the [GTA V Native DB](http://www.dev-c.com/nativedb/).
+To find out what the hash value is and the parameters that you need, take a look at the [GTA V Native DB](http://www.dev-c.com/nativedb/).
 
 If you use the search box in the top right corner to search for `SET_VEHICLE_RADIO_ENABLED` it should open a box containing the hash info and parameters.
 
-> _**NOTE:** If you do not know the name of a hash, click the area that you think the hash will be in, then press `Ctrl + F` to search for it. For example, click "Audio", then press Ctrl + F and search for "radio" to find all radio related functions._
+> _**NOTE:** If you do not know the friendly name of a hash, click to expand the category that you think the hash will be in, then press `Ctrl + F` to search for it. For example, click "Audio", then press `Ctrl + F` to search for "radio" to find all radio-related functions._
 
-From this box we can see that `SET_VEHICLE_RADIO_ENABLED` takes two parameters -> the vehicle object, and a toggle boolean. From this, we can then disable the radio for the players current vehicle like so:
+From this box, we can see that `SET_VEHICLE_RADIO_ENABLED` takes two parameters -> the vehicle object, and a toggle boolean. From this, we can then disable the radio for the player's current vehicle like so:
 
 ```cs
 // Pass in the Hash name and the parameters listed on NativeDB.
@@ -244,19 +244,19 @@ But if we change `characterModel` to `characterModel.Hash`, it compiles successf
 
 ### Returning something from a native
 
-If you want to return something when calling a native, you cast the `Function.Call` to the type you want to return by putting the type inside angle brackets like so: `Function.Call<int>()`.
+If you want to return something when calling a native, you must cast the `Function.Call` to the type you want to return by putting the type inside of angle brackets, like so: `Function.Call<int>()`.
 For example:
 ```cs
 var test = Function.Call<int>(GTA.Native.Hash.CREATE_SYNCHRONIZED_SCENE, Game.Player.Character.Position.X, Game.Player.Character.Position.Y, Game.Player.Character.Position.Z - 1, 0, 0, 180, 2);
 ```
 
-We want to return the synchronized scene id, so we cast the `Function.Call` to an `int`, and then we can access the return value.
+We wanted to return the synchronized scene id, so we cast the `Function.Call` to an `int`. Now we can access the return value.
 
-### If the hash does not exist under the Hash enum
+### If a hash does not exist under the Hash enum
 
 Due to the speed at which both the NativeDB and the .NET Scripthook are being developed, there are often situations where the `Hash` enum does not contain the plain English hash name.
 
-A current example of this situation is the Hash `SET_BLACKOUT` which can be found on the NativeDB, but does not exist under `Hash.SET_BLACKOUT`.
+A current example of this situation is the Hash `SET_BLACKOUT`, which can be found on the NativeDB but does not exist under `Hash.SET_BLACKOUT`.
 
 To call this hash, we need to pass in the raw hash value of `0x1268615ACE24D504` like so:
 
@@ -272,7 +272,7 @@ If you find a hash on NativeDB that takes a parameter of type `Any`, it is highl
 
 You'll need to do some experimenting with passing in different values to see if something works.
 
-The hash name will sometimes give you clues as to what the parameters should be. For example, if the hash is called `SET_BLACKOUT` and takes one `Any` type param, it's highly likely that the parameter is a boolean to toggle the blackout on or off.
+The hash name will sometimes give you clues as to what the parameters should be. For example, if the hash is called `SET_BLACKOUT` and takes one `Any` type param, it's highly likely that the parameter is a boolean, to toggle the blackout on or off.
 
 **NOTE:** If you figure out what the parameter types are, click the pencil icon next to the name of the hash on NativeDB and update the parameters! This will help everyone else who uses the NativeDB.
 
@@ -282,7 +282,7 @@ The hash name will sometimes give you clues as to what the parameters should be.
 
 To speed up development of your GTA V mod, you can set up a post-build event in Visual Studio to automatically copy your compiled mod DLL to your `scripts` folder.
 
-To do this, right click on your project and click "Properties".
+To do this, right-click on your project and click "Properties".
 
 In the screen that appears, click "Build Events" on the left, then in the "Post-build event command line" textbox enter the following:
 
@@ -290,4 +290,4 @@ In the screen that appears, click "Build Events" on the left, then in the "Post-
 COPY "$(TargetPath)" "C:\Program Files (x86)\Steam\steamapps\common\Grand Theft Auto V\scripts"
 ```
 
-You will need enter the correct path to your scripts folder.
+You will need to enter the correct path to your scripts folder.
