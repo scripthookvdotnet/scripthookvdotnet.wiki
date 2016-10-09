@@ -287,7 +287,7 @@ To do this, right click on your project and click "Properties".
 In the screen that appears, click "Build Events" on the left, then in the "Post-build event command line" textbox enter the following:
 
 ```
-COPY "$(TargetDir)$(TargetFileName)" "C:\Program Files(x86)\steam\steamapps\common\Grand Theft Auto V\scripts"
+COPY "$(TargetDir)$(TargetFileName)" "C:\Program Files (x86)\Steam\steamapps\common\Grand Theft Auto V\scripts"
 ```
 
 You will need enter the correct path to your scripts folder.
