@@ -40,7 +40,7 @@ Function.Call(Hash.SET_VEHICLE_MOD_KIT, vehicle.Handle, 0);
 
 If you do not do this, calling `SetMod()` on a vehicle will do nothing.
 
-**NOTE:** `vehicle.InstallModKit()` has been added since v2.6 so you can directly call it to install mod kits.
+> _**NOTE:** `vehicle.InstallModKit()` has been added since v2.6 so you can directly call it to install mod kits._
 
 #### 2. Find out the modIndex of the mod you want to apply
 
@@ -121,7 +121,7 @@ model.MarkAsNoLongerNeeded();
 
 Spawning pickups is slightly different to spawning props.
 
-_todo_
+_Todo_
 
 ***
 
@@ -183,7 +183,7 @@ if (characterModel.IsInCdImage && characterModel.IsValid)
 characterModel.MarkAsNoLongerNeeded();
 ```
 
-**Note:** `ped.Model` does not have a setter so you cannot directly set it with `ped.Model = characterModel`
+> _**NOTE:** `ped.Model` does not have a setter so you cannot directly set it with `ped.Model = characterModel`_
 
 ***
 
@@ -195,7 +195,7 @@ To teleport a player to a location, simply change the player's `Position` proper
 Game.Player.Character.Position = new Vector3(402.807f, 3175.139f, 53.14062f);
 ```
 
-_This also works for teleporting peds, vehicles, and props._
+> _**NOTE:** This also works for teleporting peds, vehicles, and props._
 
 ***
 
@@ -274,7 +274,7 @@ You'll need to do some experimenting with passing in different values to see if 
 
 The hash name will sometimes give you clues as to what the parameters should be. For example, if the hash is called `SET_BLACKOUT` and takes one `Any` type param, it's highly likely that the parameter is a boolean, to toggle the blackout on or off.
 
-**NOTE:** If you figure out what the parameter types are, click the pencil icon next to the name of the hash on NativeDB and update the parameters! This will help everyone else who uses the NativeDB.
+> _**NOTE:** If you figure out what the parameter types are, click the pencil icon next to the name of the hash on NativeDB and update the parameters! This will help everyone else who uses the NativeDB._
 
 ***
 
@@ -290,4 +290,4 @@ In the screen that appears, click "Build Events" on the left, then in the "Post-
 COPY "$(TargetPath)" "C:\Program Files (x86)\Steam\steamapps\common\Grand Theft Auto V\scripts"
 ```
 
-You will need to enter the correct path to your scripts folder.
+> _**NOTE:** You will need to enter the correct path to your scripts folder._
