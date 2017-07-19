@@ -272,8 +272,10 @@ public class MainScript : Script
 }
 ````
 
+***
 
-## Key Filter / Key DeQueue
+
+## Key Filter
 
 A key eventHandler will hold events triggered during a Script.Wait();
 Once the Wait is complete your key eventHandler will work through the queued key presses.
