@@ -5,7 +5,7 @@ This is a collection of some useful code-snippets made by users. Please feel fre
 * [Tick-System by Nacorpio](https://github.com/crosire/scripthookvdotnet/wiki/Code-Snippets#tick-system-by-nacorpio)
 * [Logger Helper](https://github.com/crosire/scripthookvdotnet/wiki/Code-Snippets#logger-helper)
 * [Command/Hotkey Script](https://github.com/crosire/scripthookvdotnet/wiki/Code-Snippets#simple-commandhotkey-script)
-
+* [Key Filter/DeQueue](https://github.com/crosire/scripthookvdotnet/wiki/Code-Snippets#key-filter)
 ***
 
 ## Tick-System by Nacorpio
@@ -271,3 +271,31 @@ public class MainScript : Script
     }
 }
 ````
+
+
+## Key Filter / Key DeQueue
+
+A key eventHandler will hold events triggered during a Script.Wait();
+Once the Wait is complete your key eventHandler will work through the queued key presses.
+
+To Handle the queue you can add a Filter Script like below...
+
+````
+public class KeyFilter : Script
+{
+        public KeyFilter()
+        {
+            KeyDown += OnKey;
+        }
+
+        private void OnKey(object sender, KeyEventArgs e)
+        {
+            KeyFilter.Yield();
+
+            if (e != null && !e.Handled) e.Handled = true;
+        }
+}
+````
+
+They KeyFilter uses Yield() to let your key eventHandler run first.
+In your Main key eventHandler you can then check if the key is !e.Handled.
