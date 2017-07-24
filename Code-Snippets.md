@@ -282,7 +282,7 @@ Once the Wait is complete your key eventHandler will work through the queued key
 
 To Handle the queue you can add a Filter Script like below...
 
-````
+````c#
 public class KeyFilter : Script
 {
         public KeyFilter()
