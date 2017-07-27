@@ -299,5 +299,5 @@ public class KeyFilter : Script
 }
 ````
 
-They KeyFilter uses Yield() to let your key eventHandler run first.
-In your Main key eventHandler you can then check if the key is !e.Handled.
+The KeyFilter uses Yield() to wait until after your normal key eventHandler has run.
+In your Main key eventHandler you can check if the key is !e.Handled.
