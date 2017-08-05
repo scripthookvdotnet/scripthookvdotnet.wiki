@@ -3,7 +3,7 @@ This is a collection of some useful code-snippets made by users. Please feel fre
 **Quick Jump**
 
 
-* [Force GroundZ/True Water Depth by Dilapidated](https://github.com/crosire/scripthookvdotnet/wiki/Code-Snippets#Force-GroundZTrue-Water-Depth-by-Dilapidated)
+* [Force GroundZ/True Water Depth by Dilapidated](https://github.com/crosire/scripthookvdotnet/wiki/Code-Snippets#force-groundztrue-water-depth-by-dilapidated)
 * [Tick-System by Nacorpio](https://github.com/crosire/scripthookvdotnet/wiki/Code-Snippets#tick-system-by-nacorpio)
 * [Logger Helper](https://github.com/crosire/scripthookvdotnet/wiki/Code-Snippets#logger-helper)
 * [Command/Hotkey Script](https://github.com/crosire/scripthookvdotnet/wiki/Code-Snippets#simple-commandhotkey-script)
