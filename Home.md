@@ -5,7 +5,7 @@ If you are new to ScriptHookVDotNet, check out the **[Getting Started](https://g
 You can also jump straight into the [How-To Guides](https://github.com/crosire/scripthookvdotnet/wiki/How-Tos) or read some [Code Snippets](https://github.com/crosire/scripthookvdotnet/wiki/Code-Snippets).
 
 
-#### Recommended IDE
+## Recommended IDE
 
 [Visual Studio](https://www.visualstudio.com/en-us/products/visual-studio-community-vs.aspx) is the recommended IDE for developing with ScriptHookVDotNet. The community edition is free and there is no reason not to use it when writing C# code.
 
@@ -14,3 +14,10 @@ You can also jump straight into the [How-To Guides](https://github.com/crosire/s
 ![Intellisense for Game.Player.Character](http://i.imgur.com/G66pZH9.png)
 
 As the scripthooks are fairly new there is a lack of documentation, this will likely be your primary method of discovering things you can do with the scripthook.
+
+# Useful links
+[Discord](https://discord.gg/yjJwfus): Join the server to get programming help, talk to other modders, let's light it up homies!
+
+[GTA Forums](https://gtaforums.com/forum/370-gta-v/): Best modding forum ever since 2001!
+
+[GTA5-Mods Forums](https://forums.gta5-mods.com/): Forums of the best modding site!
