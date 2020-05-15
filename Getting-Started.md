@@ -8,7 +8,7 @@ Before you can start playing with ScriptHookVDotNet you need some prerequisites:
 # How to install ScriptHookVDotNet
 
 1. Download the latest GitHub revision and compile it using Microsoft Visual Studio.
-2. Copy `ScriptHookVDotNet.asi` to your GTA V directory.
+2. Copy `ScriptHookVDotNet.asi` and `ScriptHookVDotNet2/3.dll` to your GTA V directory.
 3. Create a `scripts` folder in your GTA V directory (if not already happened).
 
 **Hint**: _ScriptHookVDotNet supports compiled assemblies as well as C# or VB source files which all have to be placed into the `scripts` folder in your GTA V directory._
