@@ -16,7 +16,7 @@ You can also jump straight into the [How-To Guides](https://github.com/crosire/s
 As the scripthooks are fairly new there is a lack of documentation, this will likely be your primary method of discovering things you can do with the scripthook.
 
 # Useful links
-[Discord](https://discord.gg/yjJwfus): Join the server to get programming help, talk to other modders, let's light it up homies!
+[Discord](https://discord.gg/XV8HxWB): Join the server to get programming help, talk to other modders, let's light it up homies!
 
 [GTA Forums](https://gtaforums.com/forum/370-gta-v/): Best modding forum ever since 2001!
 
