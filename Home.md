@@ -16,7 +16,9 @@ You can also jump straight into the [How-To Guides](https://github.com/crosire/s
 As the script hooks are fairly new there is a lack of documentation, this will likely be your primary method of discovering things you can do with the script hook.
 
 # Useful links
-[Discord](https://discord.gg/XV8HxWB): Join the server to get help in coding or any game-related topics, talk to other developers, Just give it a try!
+Join the server to get help in coding or any game-related topics, talk to other developers, Just give it a try!
+
+[![GTA V Developers](https://i.imgur.com/Cm7v20K.png)](https://discord.gg/XV8HxWB)
 
 [GTA Forums](https://gtaforums.com/forum/370-gta-v/): Best modding forum ever since 2001!
 
