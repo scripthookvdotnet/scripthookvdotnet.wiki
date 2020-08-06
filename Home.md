@@ -13,10 +13,10 @@ You can also jump straight into the [How-To Guides](https://github.com/crosire/s
 
 ![Intellisense for Game.Player.Character](http://i.imgur.com/G66pZH9.png)
 
-As the scripthooks are fairly new there is a lack of documentation, this will likely be your primary method of discovering things you can do with the scripthook.
+As the script hooks are fairly new there is a lack of documentation, this will likely be your primary method of discovering things you can do with the script hook.
 
 # Useful links
-[Discord](https://discord.gg/XV8HxWB): Join the server to get programming help, talk to other modders, let's light it up homies!
+[Discord](https://discord.gg/XV8HxWB): Join the server to get help in coding or any game-related topics, talk to other developers, Just give it a try!
 
 [GTA Forums](https://gtaforums.com/forum/370-gta-v/): Best modding forum ever since 2001!
 
