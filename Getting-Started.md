@@ -77,7 +77,7 @@ public class CreateVehicle : Script
             vehicle.Mods.CustomPrimaryColor = Color.FromArgb(38, 38, 38);
             vehicle.Mods.CustomSecondaryColor = Color.DarkOrange;
             vehicle.PlaceOnGround();
-            vehicle.LicensePlate = "SHVDN";
+            vehicle.Mods.LicensePlate = "SHVDN";
         }
     }
 }
