@@ -262,6 +262,7 @@ if (!Function.Call(Hash.GET_GROUND_Z_FOR_3D_COORD, playerPos.X, playerPos.Y, pla
     groundZ = -200f;
 }
 ```
+Getting values with pointers can also reduce heap allocations and the garbage collector (GC) will be pressured less than the safe code. It will take less time garbage collecting with the unsafe code (although `InputArgument` is defined as class in v3 and earlier APIs).
 
 ### If a hash does not exist under the Hash enum
 
@@ -281,7 +282,7 @@ If you find a hash on Native DB that takes a parameter of type `Any`, it is high
 
 You'll need to do some experimenting with passing in different values to see if something works.
 
-The hash name will sometimes give you clues as to what the parameters should be. For example, if the hash is called `SET_BLACKOUT` and takes one `Any` type param, it's highly likely that the parameter is a boolean, to toggle the blackout on or off.
+The hash name will sometimes give you clues as to what the parameters should be. For example, if the hash is called `SET_ARTIFICIAL_LIGHTS_STATE` and takes one `Any` type param, it's highly likely that the parameter is a boolean, to toggle the artificial lights state on or off.
 
 > _**NOTE:** If you figure out what the parameter types are, [create new pull requests on the Native DB’s GitHub repository](https://github.com/alloc8or/gta5-nativedb-data/pulls)! This will help everyone else who uses the Native DB._
 
