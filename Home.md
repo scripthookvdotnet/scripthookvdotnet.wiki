@@ -24,4 +24,6 @@ Join the server to get help in coding or any game-related topics, talk to other 
 
 [GTA5-Mods Forums](https://forums.gta5-mods.com/): Forums of the best modding site!
 
+[5Mods Discord](https://discord.gg/jWkU3wtV): Discord server of the best modding site!
+
 [Documentation](https://nitanmarcel.github.io/shvdn-docs.github.io/): Unofficial SHV.NET Online Documentation By @nitanmarcel
