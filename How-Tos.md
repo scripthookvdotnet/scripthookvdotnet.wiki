@@ -1,4 +1,4 @@
-Here you can find a collection of "How-To" guides on doing various things in C#.
+Here you can find a collection of "How-To" guides on doing various things in C# (explained with v3 API).
 
 **Quick Jump**
 
@@ -19,7 +19,7 @@ Player
 * [Teleport Player](https://github.com/crosire/scripthookvdotnet/wiki/How-Tos#teleport-player)
 
 Other
-* [Calling native C++ Hash functions](https://github.com/crosire/scripthookvdotnet/wiki/How-Tos#calling-native-c-hash-functions)
+* [Calling native functions](https://github.com/crosire/scripthookvdotnet/wiki/How-Tos#calling-native-functions)
 
 Development
 * [Visual Studio Automatic DLL Copy](https://github.com/crosire/scripthookvdotnet/wiki/How-Tos#visual-studio-automatic-dll-copy)
@@ -30,17 +30,11 @@ Development
 
 Quite a common thing to want to do is change the modifications _(bumpers, spoilers, engine upgrades, etc)_ on a vehicle.
 
-This can be achieved easily with the `vehicle.SetMod()` method, however, there are a few things you need to do before you can use it.
+This can be achieved easily by changing `vehicle.Mods[VehicleModType].Index` property, however, there are a few things you need to do before you can use it.
 
-#### 1. Call the native hash function "SET_VEHICLE_MOD_KIT" like so:
+#### 1. Call `Vehicle.Mods.InstallModKit()`
 
-```cs
-Function.Call(Hash.SET_VEHICLE_MOD_KIT, vehicle.Handle, 0);
-```
-
-If you do not do this, calling `SetMod()` on a vehicle will do nothing.
-
-> _**NOTE:** `vehicle.InstallModKit()` has been added since v2.6 so you can directly call it to install mod kits._
+If you do not do this, calling `Vehicle.Mods[VehicleModType] Index` setter on a vehicle will do nothing.
 
 #### 2. Find out the modIndex of the mod you want to apply
 
@@ -51,15 +45,15 @@ ie. The second mod on the list will be number `1` when you call it in your code.
 #### 3. Apply the mods you want
 
 ```cs
-vehicle.SetMod(VehicleMod.FrontBumper, 3, true);
-vehicle.SetMod(VehicleMod.RearBumper, 1, true);
+vehicle.Mods[VehicleModType.FrontBumper].Index = 3;
+vehicle.Mods[VehicleModType.RearBumper].Index = 1;
 ```
 
 #### Full code example:
 
 ```cs
 // 5 meters in front of the player
-var position = Game.Player.Character.GetOffsetInWorldCoords(new Vector3(0, 5, 0));
+var position = Game.Player.Character.GetOffsetPosition(new Vector3(0, 5f, 0));
 
 // At 90 degrees to the players heading
 var heading = Game.Player.Character.Heading - 90;
@@ -67,17 +61,17 @@ var heading = Game.Player.Character.Heading - 90;
 var vehicle = World.CreateVehicle(VehicleHash.Dubsta, position, heading);
 
 vehicle.DirtLevel = 15f;
-vehicle.CustomPrimaryColor = Color.White;
-vehicle.CustomSecondaryColor = Color.Black;
-vehicle.NumberPlate = "GTA V";
+vehicle.Mods.CustomPrimaryColor = Color.White;
+vehicle.Mods.CustomSecondaryColor = Color.Black;
+vehicle.Mods.LicensePlate = "GTA V";
 
 vehicle.PlaceOnGround();
 
 // Set the vehicle mods
-Function.Call(Hash.SET_VEHICLE_MOD_KIT, vehicle.Handle, 0);
-vehicle.SetMod(VehicleMod.FrontBumper, 3, true);
-vehicle.SetMod(VehicleMod.RearBumper, 1, true);
-vehicle.SetMod(VehicleMod.Hood, 2, true);
+Vehicle.Mods.InstallModKit();
+vehicle.Mods[VehicleModType.FrontBumper].Index = 3;
+vehicle.Mods[VehicleModType.RearBumper].Index = 1;
+vehicle.Mods[VehicleModType.Hood].Index = 2;
 ```
 
 ***
@@ -108,10 +102,10 @@ if (model.IsInCdImage && model.IsValid)
     while (!model.IsLoaded) Script.Wait(50);
 
     // Create the prop in the world
-    World.CreateProp(model, Game.Player.Character.GetOffsetInWorldCoords(new Vector3(0, 5, 0)), true, true);
+    World.CreateProp(model, Game.Player.Character.GetOffsetPosition(new Vector3(0, 5f, 0)), true, true);
 }
 
-// Mark the model as no longer needed to remove it from memory.
+// Let the game release the model as no longer needed to remove it from memory.
 model.MarkAsNoLongerNeeded();
 ```
 
@@ -131,13 +125,13 @@ To spawn a ped you'll use the `World.CreatePed()` method like so:
 
 ```cs
 // Create a hooker 5 meters in front of the player
-World.CreatePed(PedHash.Hooker02SFY, Game.Player.Character.GetOffsetInWorldCoords(new Vector3(0, 5, 0)));
+World.CreatePed(PedHash.Hooker02SFY, Game.Player.Character.GetOffsetPosition(new Vector3(0, 5f, 0)));
 ```
 
 To change the properties of the ped, create a variable and set this method to it:
 
 ```cs
-var ped = World.CreatePed(PedHash.Hooker02SFY, Game.Player.Character.GetOffsetInWorldCoords(new Vector3(0, 5, 0)));
+var ped = World.CreatePed(PedHash.Hooker02SFY, Game.Player.Character.GetOffsetPosition(new Vector3(0, 5f, 0)));
 
 // Set some properties
 ped.CanBeDraggedOutOfVehicle = false;
@@ -174,9 +168,10 @@ if (characterModel.IsInCdImage && characterModel.IsValid)
 	// If the model isn't loaded, wait until it is
     while (!characterModel.IsLoaded) Script.Wait(100);
 
-    // Set the player's model
-    Function.Call(Hash.SET_PLAYER_MODEL, Game.Player, characterModel.Hash);
-    Function.Call(Hash.SET_PED_DEFAULT_COMPONENT_VARIATION, Game.Player.Character.Handle);
+    // Set the player's model (a new ped for player will be created)
+    Game.Player.ChangeModel(characterModel);
+
+    Game.Player.Character. Style.SetDefaultClothes();
 }
 
 // Delete the model from memory after we've assigned it
@@ -211,19 +206,19 @@ _Todo_
 
 ***
 
-## Calling native C++ Hash functions
+## Calling native functions
 
-Sometimes the C# scripthook will not directly support something you want to do. In this circumstance, you'll need to call the native C++ hash function to do this yourself.
+Sometimes ScriptHookVDotNet (SHVDN) will not directly support something you want to do. In this circumstance, you'll need to call native functions to do this yourself.
 
-For example, the `Vehicle` object does not currently have a `Radio` property to allow you to change the radio station or enable/disable the radio.
+For example, the `Vehicle` class in SHVDN does not currently have a `Radio` property to allow you to change the radio station or enable/disable the radio.
 
 To do this you will need to use the `Function.Call()` method, passing in the hash code and the parameters.
 
-To find out what the hash value is and the parameters that you need, take a look at the [GTA V Native DB](http://www.dev-c.com/nativedb/).
+To find out what the hash value is and the parameters that you need, take a look at alloc8or’s [GTA V Native DB](https://alloc8or.re/gta5/nativedb/).
 
-If you use the search box in the top right corner to search for `SET_VEHICLE_RADIO_ENABLED` it should open a box containing the hash info and parameters.
+If you click the `AUDIO` button and search for `SET_VEHICLE_RADIO_ENABLED` with `Ctrl + F`, you can find the hash info and parameters.
 
-> _**NOTE:** If you do not know the friendly name of a hash, click to expand the category that you think the hash will be in, then press `Ctrl + F` to search for it. For example, click "Audio", then press `Ctrl + F` to search for "radio" to find all radio-related functions._
+> _**NOTE:** If you do not know the friendly name of a hash, click to expand the category that you think the hash will be in, then press `Ctrl + F` to search for it. For example, click "AUDIO", then press `Ctrl + F` to search for "radio" to find all radio-related functions._
 
 From this box, we can see that `SET_VEHICLE_RADIO_ENABLED` takes two parameters -> the vehicle object, and a toggle boolean. From this, we can then disable the radio for the player's current vehicle like so:
 
@@ -254,9 +249,9 @@ We wanted to return the synchronized scene id, so we cast the `Function.Call` to
 
 ### If a hash does not exist under the Hash enum
 
-Due to the speed at which both the NativeDB and the .NET Scripthook are being developed, there are often situations where the `Hash` enum does not contain the plain English hash name.
+Due to the speed at which both the Native DB and SHVDN are being developed, there are often situations where the `Hash` enum does not contain the plain English hash name.
 
-A current example of this situation is the Hash `SET_BLACKOUT`, which can be found on the NativeDB but does not exist under `Hash.SET_BLACKOUT`.
+A current example of this situation is the Hash `SET_ARTIFICIAL_LIGHTS_STATE`, which can be found on the NativeDB but does not exist under `Hash.SET_ARTIFICIAL_LIGHTS_STATE`.
 
 To call this hash, we need to pass in the raw hash value of `0x1268615ACE24D504` like so:
 
@@ -264,7 +259,7 @@ To call this hash, we need to pass in the raw hash value of `0x1268615ACE24D504`
 Function.Call((Hash)0x1268615ACE24D504, true);
 ```
 
-> _**NOTE:** You could call `Hash._0x1268615ACE24D504`, but this may cause issues with future versions of the .NET scripthook that change the Hashes enum to remove raw values. As a general rule, use the enum if the hash has a name, and cast the raw to a hash if it doesn't._
+> _**NOTE:** You could call `Hash._0x1268615ACE24D504` in v2 API, but you cannot call like this in v3 API and hashes named like `Hash._0x1268615ACE24D504` will not be available in later API versions._
 
 ### If NativeDB lists a parameter type as `Any`
 
@@ -274,7 +269,7 @@ You'll need to do some experimenting with passing in different values to see if 
 
 The hash name will sometimes give you clues as to what the parameters should be. For example, if the hash is called `SET_BLACKOUT` and takes one `Any` type param, it's highly likely that the parameter is a boolean, to toggle the blackout on or off.
 
-> _**NOTE:** If you figure out what the parameter types are, click the pencil icon next to the name of the hash on NativeDB and update the parameters! This will help everyone else who uses the NativeDB._
+> _**NOTE:** If you figure out what the parameter types are, create new pull requests on [the Native DB’s repository](https://github.com/alloc8or/gta5-nativedb-data/pulls)! This will help everyone else who uses the Native DB._
 
 ***
 
