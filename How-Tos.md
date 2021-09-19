@@ -82,23 +82,25 @@ vehicle.Mods[VehicleModType.Hood].Index = 2;
 
 Before you can spawn a prop, you will first need to know the entity hash code for the prop you wish to spawn.
 
-[props.txt](http://ecb2.biz/releases/GTAV/lists/props.txt) lists most props in the game, while [objects.txt](http://ecb2.biz/releases/GTAV/lists/objects.txt) lists most objects in the game.
+[ObjectList.ini of DurtyFree's Data Dumps](https://github.com/DurtyFree/gta-v-data-dumps/blob/master/ObjectList.ini) lists most object names (or props in other words) in the game. You can view images of objects at some websites, such as [GTA-OBJECTS.XYZ](https://gta-objects.xyz/) or [gtahash.ru](https://gtahash.ru/).
 
 You can search these lists by pressing `Ctrl + F` in your browser and typing something, like "fire" to find the Fire Extinguisher.
 
 **Spawning the prop**
 
-To spawn the prop, you will need to first load its model. You can then call `World.CreateProp` to create the required prop at a specified location and heading.
+To spawn the prop, you should load its model first. By explicitly loading models and waiting, you can handle the code on your own. You _can_ call `World.CreateProp` (or other `World.Create*` methods) without explicitly loading models, but that will cause the script to wait for up to 1 second if the model is not loaded at the time.
+
+If you create some physical entities (peds, vehicles, objects) by directly calling native functions, you **MUST** load models you are planning to use before you call natives like `CREATE_OBJECT`, or the game will crash!
 
 ```cs
-// Create a campfire model
+// Declare a campfire model struct and wait for up to 250 milliseconds
 var model = new Model("prop_beach_fire");
 model.Request(250);
 
 // Check the model is valid
 if (model.IsInCdImage && model.IsValid)
 {
-	// Ensure the model is loaded before we try to create it in the world
+    // Ensure the model is loaded before we try to create it in the world
     while (!model.IsLoaded) Script.Wait(50);
 
     // Create the prop in the world
@@ -155,7 +157,7 @@ There are many Tasks that peds can perform. Use IntelliSense to explore the list
 
 ## Change Player Skin
 
-To change the skin of the player, you first need to load the skin model into memory, then assign it to the player.
+To change the skin of the player, you first need to load a ped model into memory, then assign it to the player.
 
 ```cs
 // Request Devin Weston's character model
@@ -165,16 +167,16 @@ characterModel.Request(500);
 // Check the model is valid
 if (characterModel.IsInCdImage && characterModel.IsValid)
 {
-	// If the model isn't loaded, wait until it is
+    // If the model isn't loaded, wait until it is
     while (!characterModel.IsLoaded) Script.Wait(100);
 
     // Set the player's model (a new ped for player will be created)
     Game.Player.ChangeModel(characterModel);
 
-    Game.Player.Character. Style.SetDefaultClothes();
+    Game.Player.Character.Style.SetDefaultClothes();
 }
 
-// Delete the model from memory after we've assigned it
+// Let the game release the model from memory after we've assigned it.
 characterModel.MarkAsNoLongerNeeded();
 ```
 
@@ -214,28 +216,18 @@ For example, the `Vehicle` class in SHVDN does not currently have a `Radio` prop
 
 To do this you will need to use the `Function.Call()` method, passing in the hash code and the parameters.
 
-To find out what the hash value is and the parameters that you need, take a look at alloc8or’s [GTA V Native DB](https://alloc8or.re/gta5/nativedb/).
+To find out what the hash value is and the parameters that you need, take a look at [GTA V Native DB](https://alloc8or.re/gta5/nativedb/) by [alloc8or](https://github.com/alloc8or/).
 
 If you click the `AUDIO` button and search for `SET_VEHICLE_RADIO_ENABLED` with `Ctrl + F`, you can find the hash info and parameters.
 
 > _**NOTE:** If you do not know the friendly name of a hash, click to expand the category that you think the hash will be in, then press `Ctrl + F` to search for it. For example, click "AUDIO", then press `Ctrl + F` to search for "radio" to find all radio-related functions._
 
-From this box, we can see that `SET_VEHICLE_RADIO_ENABLED` takes two parameters -> the vehicle object, and a toggle boolean. From this, we can then disable the radio for the player's current vehicle like so:
+From this box, we can see that `SET_VEHICLE_RADIO_ENABLED` takes two parameters -> a vehicle handle, and a toggle boolean. From this, we can then disable the radio for the player's current vehicle like so:
 
 ```cs
-// Pass in the Hash name and the parameters listed on NativeDB.
+// Pass in the Hash name and the parameters listed on Native DB.
 Function.Call(Hash.SET_VEHICLE_RADIO_ENABLED, Game.Player.Character.CurrentVehicle, false);
 ```
-
-If the C# compiler complains that a parameter you've supplied is not assignable to type `InputArgument`, you'll need to add `.Hash` to the end of it.
-
-For example, this will break because of the `characterModel` parameter:
-
-```cs
-Function.Call(Hash.SET_PLAYER_MODEL, Game.Player, characterModel);
-```
-
-But if we change `characterModel` to `characterModel.Hash`, it compiles successfully.
 
 ### Returning something from a native
 
@@ -247,29 +239,51 @@ var test = Function.Call<int>(GTA.Native.Hash.CREATE_SYNCHRONIZED_SCENE, Game.Pl
 
 We wanted to return the synchronized scene id, so we cast the `Function.Call` to an `int`. Now we can access the return value.
 
+### Getting values from a native that takes pointer parameters
+
+Some native functions takes pointer parameters like `float*` and writes values at pointer addresses of certain parameters, such as `GET_GROUND_Z_FOR_3D_COORD`. In that case, you can get values with the `OutputArgument` class, as well as raw pointers.
+For example (safe code):
+```cs
+var playerPos = Game.Player.Character.Position; // no need to call the getter of `Ped.Position` 3 times (if do so, the code performs slower)
+var outArg = new OutputArgument();
+float groundZ = -200f; // -200f is the lowest limit of Z coord in the stock game
+if (Function.Call(Hash.GET_GROUND_Z_FOR_3D_COORD, playerPos.X, playerPos.Y, playerPos.Z, outArg, true, false)) // Get ground (strictly collided CBuilding position below the position passed) height if found
+{
+    groundZ = outArg.GetResult<float>();
+}
+outArg.Dispose(); // you should call Dispose because destructors (or finalizer in other words) perform much slower than Dispose
+```
+
+with unsafe code, you can achieve the same goal faster than the safe code like this:
+```cs
+float groundZ = 0;
+if (!Function.Call(Hash.GET_GROUND_Z_FOR_3D_COORD, playerPos.X, playerPos.Y, playerPos.Z, &groundZ, true, false))
+{
+    groundZ = -200f;
+}
+```
+
 ### If a hash does not exist under the Hash enum
 
-Due to the speed at which both the Native DB and SHVDN are being developed, there are often situations where the `Hash` enum does not contain the plain English hash name.
+Sometimes you may need to call native functions with raw hashes where the `Native.Hash` enum does not contain the plain English hash name. Or, you want to call them with raw hashes for some other reasons.
 
-A current example of this situation is the Hash `SET_ARTIFICIAL_LIGHTS_STATE`, which can be found on the NativeDB but does not exist under `Hash.SET_ARTIFICIAL_LIGHTS_STATE`.
-
-To call this hash, we need to pass in the raw hash value of `0x1268615ACE24D504` like so:
+For example, you can call `SET_ARTIFICIAL_LIGHTS_STATE` by passing the raw hash value of `0x1268615ACE24D504` like so:
 
 ```cs
 Function.Call((Hash)0x1268615ACE24D504, true);
 ```
 
-> _**NOTE:** You could call `Hash._0x1268615ACE24D504` in v2 API, but you cannot call like this in v3 API and hashes named like `Hash._0x1268615ACE24D504` will not be available in later API versions._
+> _**NOTE:** You can call `Hash._0x1268615ACE24D504` in v2 API, but you cannot call like this in v3 API and hashes named like `Hash._0x1268615ACE24D504` will not be available in later API versions._
 
-### If NativeDB lists a parameter type as `Any`
+### If Native DB lists a parameter type as `Any`
 
-If you find a hash on NativeDB that takes a parameter of type `Any`, it is highly likely that no-one has figured out what the parameter is yet.
+If you find a hash on Native DB that takes a parameter of type `Any`, it is highly likely that no-one has figured out what the parameter type is yet.
 
 You'll need to do some experimenting with passing in different values to see if something works.
 
 The hash name will sometimes give you clues as to what the parameters should be. For example, if the hash is called `SET_BLACKOUT` and takes one `Any` type param, it's highly likely that the parameter is a boolean, to toggle the blackout on or off.
 
-> _**NOTE:** If you figure out what the parameter types are, create new pull requests on [the Native DB’s repository](https://github.com/alloc8or/gta5-nativedb-data/pulls)! This will help everyone else who uses the Native DB._
+> _**NOTE:** If you figure out what the parameter types are, [create new pull requests on the Native DB’s GitHub repository](https://github.com/alloc8or/gta5-nativedb-data/pulls)! This will help everyone else who uses the Native DB._
 
 ***
 
