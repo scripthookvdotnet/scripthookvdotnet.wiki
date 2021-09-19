@@ -11,7 +11,7 @@ Before you can start playing with ScriptHookVDotNet you need some prerequisites:
 2. Copy `ScriptHookVDotNet.asi` and `ScriptHookVDotNet2/3.dll` to your GTA V directory.
 3. Create a `scripts` folder in your GTA V directory (if not already happened).
 
-**Hint**: _ScriptHookVDotNet supports compiled assemblies as well as C# or VB source files which all have to be placed into the `scripts` folder in your GTA V directory._
+**Hint**: _ScriptHookVDotNet supports compiled assemblies as well as C# or VB source files which all have to be placed into the `scripts` folder in your GTA V directory. If you plan to create new source scripts without compiling, you should specify the latest scripting API version like `script.3.cs` as more features are available in later APIs and later APIs are better in performance than earlier ones. If the source file name is like `script.cs` or `script.2.cs`, the script will be executed using v2 API._
 
 # Basic Knowledge
 
