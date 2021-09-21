@@ -26,4 +26,4 @@ Join the server to get help in coding or any game-related topics, talk to other 
 
 [5Mods Discord](https://discord.gg/jWkU3wtV): Discord server of the best modding site!
 
-[Documentation](https://nitanmarcel.github.io/shvdn-docs.github.io/): Unofficial SHV.NET Online Documentation By @nitanmarcel
+[Documentation](https://nitanmarcel.github.io/scripthookvdotnet/index.html): DocFX generated SHV.NET Online Documentation By @nitanmarcel
