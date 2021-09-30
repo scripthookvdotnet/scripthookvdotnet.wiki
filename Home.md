@@ -15,18 +15,15 @@ You can also jump straight into the [How-To Guides](https://github.com/crosire/s
 
 As the script hooks are fairly new there is a lack of documentation, this will likely be your primary method of discovering things you can do with the script hook.
 
-# Useful links
-Join this server to get help in coding or any gta-related topics, talk to other developers:
-
-[![GTA V Developers](https://i.imgur.com/Cm7v20K.png)](https://discord.gg/XV8HxWB)
-
-Websites:
-
-[GTA Forums](https://gtaforums.com/forum/370-gta-v/): Best modding forum ever since 2001!
+# Forums and Discord Servers for GTA Modding:
 
 [GTA5-Mods Forums](https://forums.gta5-mods.com/): Forums of the best modding site!
 
-[5Mods Discord](https://discord.gg/jWkU3wtV): Discord server of the best modding site!
+[5Mods Discord](https://discord.gg/jWkU3wtV): Discord server of the best modding site! A lot of modders are there. You can even get advanced info related to memory stuff (most of this would be posted by [alloc8or](https://github.com/alloc8or) or [alexguirre](https://gist.github.com/alexguirre)), and that's why this Discord server is recommneded even for advanced developers.
+
+[GTA Forums](https://gtaforums.com/forum/370-gta-v/): Best modding forum ever since 2001!
+
+[GTA V Developers](https://discord.gg/XV8HxWB) Another Discord server for GTA modding! Much less people are there than 5Mods Discord server and few advanced info is posted (much less than 5Mods one at least), but may be worth joining especially for beginners.
 
 Docs:
 
