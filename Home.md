@@ -19,7 +19,7 @@ As the script hooks are fairly new there is a lack of documentation, this will l
 
 [GTA5-Mods Forums](https://forums.gta5-mods.com/): Forums of the best modding site!
 
-[5Mods Discord](https://discord.gg/jWkU3wtV): Discord server of the best modding site! A lot of modders are there. You can even get advanced info related to memory stuff (most of this would be posted by [alloc8or](https://github.com/alloc8or) or [alexguirre](https://gist.github.com/alexguirre)), and that's why this Discord server is recommneded even for advanced developers.
+[5Mods Discord](https://discord.gg/jWkU3wtV): Discord server of the best modding site! A lot of modders are there. You can even get advanced info related to memory stuff (most of it would be posted by [alloc8or](https://github.com/alloc8or) or [alexguirre](https://gist.github.com/alexguirre)), and that's why this Discord server is recommneded even for advanced developers.
 
 [GTA Forums](https://gtaforums.com/forum/370-gta-v/): Best modding forum ever since 2001!
 
