@@ -8,6 +8,7 @@ This is a collection of some useful code-snippets made by users. Please feel fre
 * [Logger Helper](https://github.com/crosire/scripthookvdotnet/wiki/Code-Snippets#logger-helper)
 * [Command/Hotkey Script](https://github.com/crosire/scripthookvdotnet/wiki/Code-Snippets#simple-commandhotkey-script)
 * [Key Filter/DeQueue](https://github.com/crosire/scripthookvdotnet/wiki/Code-Snippets#key-filter)
+* [Native Handler Finder](https://github.com/crosire/scripthookvdotnet/wiki/Code-Snippets#native-handler-finder)
 ***
 
 ## Force GroundZ/True Water Depth by Dilapidated
@@ -460,3 +461,83 @@ public class KeyFilter : Script
 
 The KeyFilter uses Yield() to wait until after your normal key eventHandler has run.
 In your Main key eventHandler you can check if the key is !e.Handled.
+
+## Native Handler Finder
+
+This code finds the handler addresses of native functions and you can see how they exactly work. This is useful **only for advanced developers who know how to read x64 assembly**. **You will need updated native hashes to get addresses of natives**. [Maestro-1337](https://github.com/Maestro-1337) provides [a crossmap](https://github.com/Maestro-1337/GTA-V-1.57-Crossmap) (the left side is the original hash and the right side is the updated hash for target game version).
+
+This code is a set of definitions to find native addresses. Ported from [OpenVHook](https://github.com/ivanmeler/OpenVHook/blob/a0b331ae28733a5b8ae3f2772308e5f2b5e10cf7/OpenVHook/Scripting/ScriptEngine.cpp).
+```c#
+address = FindPattern("\x4C\x8B\x05\x00\x00\x00\x00\x40\x8A\xF2\x8B\xE9", "xxx????xxxxx"); // you can use the implementation of FindPattern in SHVDN
+nativeRegistrationTableAddr = new IntPtr((long*)(*(int*)(address + 9) + address + 13));
+
+public unsafe struct NativeRegistration
+{
+    public ulong nextRegBase;
+    public ulong nextRegKey;
+    public fixed ulong handlers[7];
+    public uint numEntries1;
+    public uint numEntries2;
+    public uint _unknown;
+    public fixed ulong hashes[7];
+
+    /*
+        // decryption
+        key = this ^ nextRegKey  // only lower 32 bits
+        nextReg = nextRegBase ^ key<<32 ^ key
+        // encryption
+        key = this ^ nextRegKey  // only lower 32 bits
+        nextRegBase = nextReg ^ key<<32 ^ key
+
+        only lower 32 bits of this^nextRegKey are used, higher 32 bits are ignored.
+        thus, higher 32 bit of nexRegBase must contain the info of (masked) higher address of next registration.
+        the first two members of struct are named as Base/Key respectively in that sense.
+    */
+
+    public static unsafe NativeRegistration* GetNextRegistration(NativeRegistration* reg)
+    {
+        uint key = (uint)(((ulong)reg) ^ reg->nextRegKey);
+        return (NativeRegistration*)(reg->nextRegBase ^ ((ulong)(key) << 32) ^ key);
+    }
+
+    public static uint GetNumEntries(NativeRegistration* reg)
+    {
+        return ((uint)(((ulong)(&(reg->numEntries1))) & 0xFFFFFFFF)) ^ reg->numEntries1 ^ reg->numEntries2;
+    }
+
+    public static ulong GetHash(NativeRegistration* reg, uint index)
+    {
+        uint key = ((uint)&reg->hashes[2 * index]) ^ (uint)reg->hashes[2 * index + 1];
+        return reg->hashes[2 * index] ^ ((ulong)(key) << 32) ^ key;
+    }
+}
+
+public static unsafe IntPtr GetNativeHandler(ulong nativeHash)
+{
+    if (nativeRegistrationTableAddr == IntPtr.Zero)
+    {
+        return IntPtr.Zero;
+    }
+
+    NativeRegistration* table = *(NativeRegistration**)(nativeRegistrationTableAddr + (int)(0x8 * (nativeHash & 0xFF))).ToPointer();
+
+    for (; table != null; table = NativeRegistration.GetNextRegistration(table))
+    {
+        for (uint i = 0; i < NativeRegistration.GetNumEntries(table); i++)
+        {
+            if (nativeHash == NativeRegistration.GetHash(table, i))
+            {
+                return new IntPtr((long)table->handlers[i]);
+            }
+        }
+    }
+
+    return IntPtr.Zero;
+}
+```
+
+Usage;
+```c#
+GetNativeHandler(0x7D2B9E6A64637269); // get the handler address of PLAYER_PED_ID (works only in b2372)
+GetNativeHandler(0x8339643499D1222E); // get the handler address of 0x8339643499D1222E, a.k.a. _SET_ENTITY_ANGULAR_VELOCITY (the hash will be changed in the versions later than b2372)
+```
