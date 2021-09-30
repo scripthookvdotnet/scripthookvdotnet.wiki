@@ -468,7 +468,7 @@ This code finds the handler addresses of native functions and you can see how th
 
 This code is a set of definitions to find native addresses. Ported from [OpenVHook](https://github.com/ivanmeler/OpenVHook/blob/a0b331ae28733a5b8ae3f2772308e5f2b5e10cf7/OpenVHook/Scripting/ScriptEngine.cpp).
 ```c#
-address = FindPattern("\x4C\x8B\x05\x00\x00\x00\x00\x40\x8A\xF2\x8B\xE9", "xxx????xxxxx"); // you can use the implementation of FindPattern in SHVDN
+address = FindPattern("\x76\x32\x48\x8B\x53\x40", "xxxxxx"); // you can use the implementation of FindPattern in SHVDN
 nativeRegistrationTableAddr = new IntPtr((long*)(*(int*)(address + 9) + address + 13));
 
 public unsafe struct NativeRegistration
