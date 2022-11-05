@@ -2,6 +2,7 @@ Here you can find a collection of "How-To" guides on doing various things in C# 
 
 **Quick Jump**
 
+
 Vehicles
 * [Setting Vehicle Modifications](https://github.com/crosire/scripthookvdotnet/wiki/How-Tos#setting-vehicle-modifications)
 
@@ -76,6 +77,8 @@ vehicle.Mods[VehicleModType.Hood].Index = 2;
 
 ***
 
+[Back to top](https://github.com/crosire/scripthookvdotnet/wiki/How-Tos#quick-jump)
+
 ## Spawn Props
 
 **Getting Started**
@@ -113,6 +116,8 @@ model.MarkAsNoLongerNeeded();
 
 ***
 
+[Back to top](https://github.com/crosire/scripthookvdotnet/wiki/How-Tos#quick-jump)
+
 ## Spawn Pickups
 
 Spawning pickups is slightly different to spawning props.
@@ -120,6 +125,8 @@ Spawning pickups is slightly different to spawning props.
 _Todo_
 
 ***
+
+[Back to top](https://github.com/crosire/scripthookvdotnet/wiki/How-Tos#quick-jump)
 
 ## Spawn Peds
 
@@ -155,6 +162,8 @@ There are many Tasks that peds can perform. Use IntelliSense to explore the list
 
 ***
 
+[Back to top](https://github.com/crosire/scripthookvdotnet/wiki/How-Tos#quick-jump)
+
 ## Change Player Skin
 
 To change the skin of the player, you first need to load a ped model into memory, then assign it to the player.
@@ -184,6 +193,8 @@ characterModel.MarkAsNoLongerNeeded();
 
 ***
 
+[Back to top](https://github.com/crosire/scripthookvdotnet/wiki/How-Tos#quick-jump)
+
 ## Teleport Player
 
 To teleport a player to a location, simply change the player's `Position` property like so:
@@ -196,17 +207,23 @@ Game.Player.Character.Position = new Vector3(402.807f, 3175.139f, 53.14062f);
 
 ***
 
+[Back to top](https://github.com/crosire/scripthookvdotnet/wiki/How-Tos#quick-jump)
+
 ## Set Ped Props
 
 _Todo_
 
 ***
 
+[Back to top](https://github.com/crosire/scripthookvdotnet/wiki/How-Tos#quick-jump)
+
 ## Set Ped Relationships
 
 _Todo_
 
 ***
+
+[Back to top](https://github.com/crosire/scripthookvdotnet/wiki/How-Tos#quick-jump)
 
 ## Calling native functions
 
@@ -288,6 +305,8 @@ The hash name will sometimes give you clues as to what the parameters should be.
 
 ***
 
+[Back to top](https://github.com/crosire/scripthookvdotnet/wiki/How-Tos#quick-jump)
+
 ## Visual Studio Automatic DLL Copy
 
 To speed up development of your GTA V mod, you can set up a post-build event in Visual Studio to automatically copy your compiled mod DLL to your `scripts` folder.
@@ -301,3 +320,7 @@ COPY "$(TargetPath)" "C:\Program Files (x86)\Steam\steamapps\common\Grand Theft 
 ```
 
 > _**NOTE:** You will need to enter the correct path to your scripts folder._
+
+***
+
+[Back to top](https://github.com/crosire/scripthookvdotnet/wiki/How-Tos#quick-jump)
