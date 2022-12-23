@@ -464,7 +464,7 @@ In your Main key eventHandler you can check if the key is !e.Handled.
 
 ## Native Handler Finder
 
-This code finds the handler addresses of native functions and you can see how they exactly work. This is useful **only for advanced developers who know how to read x64 assembly**. **You will need updated native hashes to get addresses of natives**. [Maestro-1337](https://github.com/Maestro-1337) provides [a crossmap](https://github.com/Maestro-1337/GTA-V-1.57-Crossmap) (the left side is the original hash and the right side is the updated hash for target game version).
+This code finds the handler addresses of native functions and you can see how they exactly work. This is useful **only for advanced developers who know how to read x64 assembly**. **You will need updated native hashes to get addresses of natives**. [FiveM](https://github.com/citizenfx/fivem) provides [a crossmap](https://github.com/citizenfx/fivem/blob/master/code/components/rage-scripting-five/include/CrossMapping_Universal.h) as well as [the game version array](https://github.com/citizenfx/fivem/blob/master/code/components/rage-scripting-five/src/TableBuilder.cpp).
 
 This code is a set of definitions to find native addresses. Ported from [OpenVHook](https://github.com/ivanmeler/OpenVHook/blob/a0b331ae28733a5b8ae3f2772308e5f2b5e10cf7/OpenVHook/Scripting/ScriptEngine.cpp).
 ```c#
