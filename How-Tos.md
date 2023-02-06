@@ -93,7 +93,7 @@ You can search these lists by pressing `Ctrl + F` in your browser and typing som
 
 To spawn the prop, you should load its model first. By explicitly loading models and waiting, you can handle the code on your own. You _can_ call `World.CreateProp` (or other `World.Create*` methods) without explicitly loading models, but that will cause the script to wait for up to 1 second if the model is not loaded at the time.
 
-If you create some physical entities (peds, vehicles, objects) by directly calling native functions, you **MUST** load models you are planning to use before you call natives like `CREATE_OBJECT`, or the game will crash!
+If you create some physical entities (peds, vehicles, objects) by directly calling native functions, you should load models you are planning to use before you call natives like `CREATE_PED`, or the game may fail to create a physical entity and return 0.
 
 ```cs
 // Declare a campfire model struct and wait for up to 250 milliseconds
@@ -283,7 +283,7 @@ Getting values with pointers can also reduce heap allocations and the garbage co
 
 ### If a hash does not exist under the Hash enum
 
-Sometimes you may need to call native functions with raw hashes where the `Native.Hash` enum does not contain the plain English hash name. Or, you want to call them with raw hashes for some other reasons.
+Although a leak of native headers revealed all the native function names that are present in v1.0.2699.0 along with the parameter names for them, sometimes you may need to call native functions with raw hashes where the `Native.Hash` enum does not contain the plain English hash name. Or, you want to call them with raw hashes for some other reasons.
 
 For example, you can call `SET_ARTIFICIAL_LIGHTS_STATE` by passing the raw hash value of `0x1268615ACE24D504` like so:
 
