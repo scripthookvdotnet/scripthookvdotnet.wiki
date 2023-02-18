@@ -1,5 +1,3 @@
-#  Getting Started
-
 Before you can start playing with ScriptHookVDotNet you need some prerequisites:
 * GTA V
 * [ScriptHookV](http://www.dev-c.com/gtav/scripthookv/)
@@ -39,7 +37,7 @@ To avoid needing to constantly exit and launch GTA V, you can reload scripts wit
 
 You may also want to set up a post build event in Visual Studio to copy the compiled DLL to your `scripts` folder automatically.
 
-# Code example
+# Code Example
 
 Below you can find a basic example mod that creates a vehicle in front of the own character with a 90° heading to the character when pressing **Numpad1**.
 
