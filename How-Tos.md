@@ -20,6 +20,7 @@ Player
 * [Teleport Player](https://github.com/crosire/scripthookvdotnet/wiki/How-Tos#teleport-player)
 
 Other
+* [Spawn Multiple Entities Simultaniously](https://github.com/crosire/scripthookvdotnet/wiki/How-Tos#spawn-multiple-entities-simultaniously)
 * [Calling native functions](https://github.com/crosire/scripthookvdotnet/wiki/How-Tos#calling-native-functions)
 
 Development
