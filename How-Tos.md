@@ -185,7 +185,6 @@ while (!modelsYouAreUsing.All(x => x.IsLoaded))
 Then you can create entities at the same time, like this:
 
 ```cs
-// Create peds 1 meters around the player
 var playerPed = Game.Player.Character;
 var playerPos = playerPed.Position;
 var createdPeds = new List<Ped>();
@@ -195,11 +194,12 @@ foreach (var model in modelsYouAreUsing)
 {
     if (model.IsPed)
     {
+        // Create peds 1 meters around the player
         var createdPed = World.CreatePed(model, playerPos + Vector3.RandomXY()); // Warning: World.Create* still may return null for there being too many entities in the game
-    if (createdPeds != null)
-    {
-        createdPeds.Add(createdPed);
-    }
+        if (createdPeds != null)
+        {
+            createdPeds.Add(createdPed);
+        }
     }
     // assume the model is for a prop. In practical, you may need to check extra stuff other than Model.IsPed and Model.IsVehicle
     else
@@ -210,6 +210,7 @@ foreach (var model in modelsYouAreUsing)
             createdProps.Add(createdProp);
         }
     }
+    model.MarkAsNoLongerNeeded();
 }
 
 // immediately mark as no longer needed since this snippet is just a example one
