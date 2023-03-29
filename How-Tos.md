@@ -164,6 +164,64 @@ There are many Tasks that peds can perform. Use IntelliSense to explore the list
 
 [Back to top](https://github.com/crosire/scripthookvdotnet/wiki/How-Tos#quick-jump)
 
+## Spawn Multiple Entities Simultaniously
+
+Methods such as `World.CreatePeds` automatically block further code execution until the specified models are loaded and then create within 1 second or failed to do so within the timeout. Therefore, you need to load all the models before you can create entities simultaniously without failure (some entities appear earlier than others or being absent).
+
+To make sure load all the models at the same time, wait for all the models to get loaded like so:
+```cs
+var modelsYouAreUsing = new HashSet<Model>(){ PedHash.AmandaTownley, PedHash.JimmyDisanto, PedHash.TracyDisanto, VehicleHash.Sentinel, "prop_mp3_dock" };
+foreach (var model in modelsYouAreUsing)
+{
+    model.Request();
+}
+while (!modelsYouAreUsing.All(x => x.IsLoaded))
+{
+    Wait(0);
+}
+```
+
+Then you can create entities at the same time, like this:
+
+```cs
+// Create peds 1 meters around the player
+var playerPed = Game.Player.Character;
+var playerPos = playerPed.Position;
+var createdPeds = new List<Ped>();
+var createdProps = new List<Prop>();
+
+foreach (var model in modelsYouAreUsing)
+{
+    if (model.IsPed)
+    {
+        var createdPed = World.CreatePed(model, playerPos + Vector3.RandomXY()); // Warning: World.Create* still may return null for there being too many entities in the game
+    if (createdPeds != null)
+    {
+        createdPeds.Add(createdPed);
+    }
+    }
+    // assume the model is for a prop. In practical, you may need to check extra stuff other than Model.IsPed and Model.IsVehicle
+    else
+    {
+        var createdProp = World.CreateProp(model, playerPos + Vector3.WorldUp * 2f, false, false);
+        if (createdProp != null)
+        {
+            createdProps.Add(createdProp);
+        }
+    }
+}
+
+// immediately mark as no longer needed since this snippet is just a example one
+foreach (var createdEntity in createdPeds.Cast<Entity>().Concat(createdProps))
+{
+    createdEntity.MarkAsNoLongerNeeded();
+}
+```
+
+***
+
+[Back to top](https://github.com/crosire/scripthookvdotnet/wiki/How-Tos#quick-jump)
+
 ## Change Player Skin
 
 To change the skin of the player, you first need to load a ped model into memory, then assign it to the player.
