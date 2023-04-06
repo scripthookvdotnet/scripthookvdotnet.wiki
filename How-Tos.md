@@ -322,13 +322,14 @@ Some native functions takes pointer parameters like `float*` and writes values a
 For example (safe code):
 ```cs
 var playerPos = Game.Player.Character.Position; // no need to call the getter of `Ped.Position` 3 times (if do so, the code performs slower)
-var outArg = new OutputArgument();
 float groundZ = -200f; // -200f is the lowest limit of Z coord in the stock game
-if (Function.Call(Hash.GET_GROUND_Z_FOR_3D_COORD, playerPos.X, playerPos.Y, playerPos.Z, outArg, true, false)) // Get ground (strictly collided CBuilding position below the position passed) height if found
-{
-    groundZ = outArg.GetResult<float>();
+using (var outArg = new OutputArgument()) // with using statements, the Dispose method will be called on OutputArgument instances and this avoids the OutputArgument finalizer getting called (the finalizer of OutputArgument dispose internal resource much slower than disposing OutputArgument with the dispose method)
+{              
+    if (Function.Call<bool>(Hash.GET_GROUND_Z_FOR_3D_COORD, playerPos.X, playerPos.Y, playerPos.Z, outArg, true, false)) // Get ground (strictly collided CBuilding position below the position passed) height if found
+    {
+        groundZ = outArg.GetResult<float>();
+    }
 }
-outArg.Dispose(); // you should call Dispose because destructors (or finalizer in other words) perform much slower than Dispose
 ```
 
 with unsafe code, you can achieve the same goal faster than the safe code like this:
