@@ -21,7 +21,7 @@ You can change configs of ScriptHookVDotNet (SHVDN) by editing `ScriptHookVDotNe
 ## Console
 SHVDN has a in-game console with C# expression support, where the v3 scripting API can be used. You can reload all scripts by `Reload();` (case-sensitive since evaluated as a C# expression. The semicolon can be omitted in this case).
 
-Open the console and enter `Help()` for more information on how to use it in various ways. The console registers 2 aliases, which are `P` as a alias of `Game.Player.Character` and `V` as a alias of `P.CurrentVehicle`. Although it does not have autocomplete or dedicated custom console commands yet, it has full access to the scripting v3 API, so is a powerful tool for all kinds of purposes (e.g. type `V.Repair()` to repair your current vehicle). There is a command history, use the combination of `Ctrl + P` or `Ctrl + N`, or the arrow up/down keys to go through it. Page up/down can be used to go through the log history. 
+Open the console and enter `Help()` for more information on how to use it in various ways. The console registers 2 aliases, which are `P` as a alias of `Game.Player.Character` and `V` as a alias of `P.CurrentVehicle`. Although it does not have autocomplete or dedicated custom console commands yet, it has full access to the v3 scripting API, so is a powerful tool for all kinds of purposes (e.g. type `V.Repair()` to repair your current vehicle). There is a command history, use the combination of `Ctrl + P` or `Ctrl + N`, or the arrow up/down keys to go through it. Page up/down can be used to go through the log history. 
 
 If some scripts define public static methods, you can also call them, like `Namespace.CommandClass.FooBar()`.
 
