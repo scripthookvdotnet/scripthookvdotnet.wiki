@@ -11,12 +11,12 @@ You can change configs of ScriptHookVDotNet (SHVDN) by editing `ScriptHookVDotNe
   - For example, if you want to set the console key values to the F5 key, type `ConsoleKey=F5` or `ConsoleKey=f5`. Spaces before and after values are allowed, but ones for key names are not allowed (so you can type like `ConsoleKey= F5 `, but not `ConsoleKey =F5`).
 ### Available Options
 - ReloadKey
-  - Immediately reloads the SHVDN runtime. Set to `None` by default.
+  - Sets the key that immediately reloads the SHVDN runtime. Set to `None` by default.
 - ConsoleKey
-  - Opens or closes SHVDN console. Set to `F4` by default.
+  - Sets the key that opens or closes SHVDN console. Set to `F4` by default.
 - ScriptsLocation
   - Specifies the folder where sctipts should be located to load. Set to `scripts` by default.
-  - More than a few scripts expects the script location to be always `scripts`, so you may encounters various issues such as ini probing location by editing this option.
+  - More than a few scripts expect the script location to be always `scripts`, so you may encounters various issues such as ini probing location by editing this option.
 
 ## Console
 SHVDN has a in-game console with C# expression support, where the v3 scripting API can be used. You can reload all scripts by `Reload();` (case-sensitive since evaluated as a C# expression. The semicolon can be omitted in this case).
