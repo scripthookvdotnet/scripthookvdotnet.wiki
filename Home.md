@@ -12,10 +12,10 @@ You can also jump straight into the [How-To Guides](https://github.com/crosire/s
 
 [GTA5-Mods Forums](https://forums.gta5-mods.com/): Forums of the best modding site!
 
-[5Mods Discord](https://discord.gg/jWkU3wtV): Discord server of the best modding site! A lot of modders are there. You can even get advanced info related to memory stuff (most of it would be posted by [alloc8or](https://github.com/alloc8or) or [alexguirre](https://gist.github.com/alexguirre)), and that's why this Discord server is recommneded even for advanced developers.
+[5Mods Discord](https://discord.gg/jWkU3wtV): Discord server of the best modding site! A lot of modders are there.
 
 [GTA Forums](https://gtaforums.com/forum/370-gta-v/): Best modding forum ever since 2001!
 
-[GTA V Developers](https://discord.gg/XV8HxWB) Another Discord server for GTA modding! Much less people are there than 5Mods Discord server and few advanced info is posted (much less than 5Mods one at least), but may be worth joining especially for beginners.
+[GTA V Developers](https://discord.gg/XV8HxWB) Another Discord server for GTA modding!
 
 [Documentation](https://nitanmarcel.github.io/scripthookvdotnet/index.html): DocFX generated SHV.NET Online Documentation By @nitanmarcel
