@@ -10,9 +10,9 @@ You can also jump straight into the [How-To Guides](https://github.com/crosire/s
 
 ## Useful Links
 
-[GTA5-Mods Forums](https://forums.gta5-mods.com/): Forums of the best modding site!
+[GTA5-Mods Forums](https://forums.gta5-mods.com/): Forums of the best modding site! (from 12/19/23 in read-only, taken down on 1/24/24)
 
-[5Mods Discord](https://discord.gg/jWkU3wtV): Discord server of the best modding site! A lot of modders are there.
+[5Mods Discord](https://discord.gg/xYvyyabs8e): Discord server of the best modding site! A lot of modders are there.
 
 [GTA Forums](https://gtaforums.com/forum/370-gta-v/): Best modding forum ever since 2001!
 
