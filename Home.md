@@ -10,12 +10,12 @@ You can also jump straight into the [How-To Guides](https://github.com/crosire/s
 
 ## Useful Links
 
-[GTA5-Mods Forums](https://forums.gta5-mods.com/): Forums of the best modding site! (from 12/19/23 in read-only, taken down on 1/24/24)
+- [5Mods Discord](https://discord.gg/xYvyyabs8e): Discord server of the best modding site! A lot of modders are there.
 
-[5Mods Discord](https://discord.gg/xYvyyabs8e): Discord server of the best modding site! A lot of modders are there.
+- [GTA Forums](https://gtaforums.com/forum/370-gta-v/): Best modding forum ever since 2001!
 
-[GTA Forums](https://gtaforums.com/forum/370-gta-v/): Best modding forum ever since 2001!
+- [GTA V Developers](https://discord.gg/XV8HxWB): Another Discord server for GTA modding!
 
-[GTA V Developers](https://discord.gg/XV8HxWB) Another Discord server for GTA modding!
+- [Documentation](https://nitanmarcel.github.io/scripthookvdotnet/index.html): DocFX generated SHV.NET Online Documentation By @nitanmarcel
 
-[Documentation](https://nitanmarcel.github.io/scripthookvdotnet/index.html): DocFX generated SHV.NET Online Documentation By @nitanmarcel
+- [5Mods Forums Tutorials Archive](https://github.com/5mods/tutorials/wiki): Archive that contains guides and tutorials ported from the now-defunct forums of the best modding site, 5Mods!
