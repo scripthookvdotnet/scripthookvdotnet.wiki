@@ -14,6 +14,6 @@ You can also jump straight into the [How-To Guides](https://github.com/crosire/s
 
 - [GTA Forums](https://gtaforums.com/forum/370-gta-v/): Best modding forum ever since 2001!
 
-- [Documentation](https://nitanmarcel.github.io/scripthookvdotnet/index.html): DocFX generated SHV.NET Online Documentation By @nitanmarcel
+- [Documentation](https://nitanmarcel.github.io/scripthookvdotnet/index.html): DocFX generated SHVDN Online Documentation By @nitanmarcel
 
 - [5Mods Forums Tutorials Archive](https://github.com/5mods/tutorials/wiki): Archive that contains guides and tutorials ported from the now-defunct forums of the best modding site, 5Mods!
