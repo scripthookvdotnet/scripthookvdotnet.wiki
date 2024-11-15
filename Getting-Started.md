@@ -9,7 +9,7 @@ Before you can start playing with ScriptHookVDotNet you need some prerequisites:
 2. Copy `ScriptHookVDotNet.asi` and `ScriptHookVDotNet2/3.dll` to your GTA V directory
 3. Create a `scripts` folder in your GTA V directory
 
-**Hint**: _ScriptHookVDotNet supports compiled assemblies as well as C# or VB source files placed in the `scripts` folder in your GTA V directory. If you plan to create new source scripts, you should specify the latest scripting API version by naming the file like `script.3.cs` as more features are available in the v3 API and it can have better performance. If the source file name is like `script.cs` or `script.2.cs`, the script will be executed using the v2 API._
+**Hint**: ScriptHookVDotNet supports compiled assemblies as well as C# or VB source files placed in the `scripts` folder in your GTA V directory. If you plan to create new source scripts, you should specify the latest scripting API version by naming the file like `script.3.cs` as more features are available in the v3 API and it can have better performance. If the source file name is like `script.cs` or `script.2.cs`, the script will be executed using the v2 API.
 
 # Basic Knowledge
 
@@ -19,6 +19,8 @@ Every mod/script you write must inherit from the `GTA.Script` class. This class 
 * `KeyDown`
 
 Those 3 events provides the basic work area you can then work with.
+
+**Important note**: you should build your scripts against a stable version unless you want to test nightly features that are not in any stable versions (e.g. to give the developer(s) of SHVDN feedback). The SHVDN dev(s) can change some of them so that the binary compatibilities won't be kept without publishing (loud) notice.
 
 # Speeding up Development
 
