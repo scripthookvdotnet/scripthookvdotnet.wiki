@@ -8,6 +8,9 @@ You can also jump straight into the [How-To Guides](https://github.com/crosire/s
 
 ![IntelliSense for Game.Player.Character](http://i.imgur.com/G66pZH9.png)
 
+### Note for those who would like to edit Wiki pages
+This wiki restricts editing to users in teams with push access only until [our GitHub Pages](https://scripthookvdotnet.github.io/) has documentations for script developers, so search engines will only index wikis. If you have some idea to improve this Wiki, feel free to open new Discussion in [Discussions](https://github.com/scripthookvdotnet/scripthookvdotnet/discussions).
+
 ## Useful Links
 
 - [5Mods Discord](https://discord.gg/xYvyyabs8e): Discord server of the best modding site! A lot of modders are there.
