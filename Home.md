@@ -9,7 +9,7 @@ You can also jump straight into the [How-To Guides](https://github.com/crosire/s
 ![IntelliSense for Game.Player.Character](http://i.imgur.com/G66pZH9.png)
 
 ### Note for those who would like to edit wiki pages
-This wiki restricts editing to users in teams with push access only until [our GitHub Pages](https://scripthookvdotnet.github.io/) has documentations for script developers, so search engines will only index this wiki. If you have some idea to improve this wiki, feel free to open new Discussion in [Discussions](https://github.com/scripthookvdotnet/scripthookvdotnet/discussions).
+This wiki restricts editing to users with push access only until [our GitHub Pages](https://scripthookvdotnet.github.io/) has documentations for script developers, so search engines will index this wiki. If you have some idea to improve this wiki, feel free to open a new discussion in [Discussions](https://github.com/scripthookvdotnet/scripthookvdotnet/discussions).
 
 ## Useful Links
 
