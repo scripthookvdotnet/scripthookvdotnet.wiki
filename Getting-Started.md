@@ -7,7 +7,7 @@ Before you can start playing with ScriptHookVDotNet you need some prerequisites:
 
 Note: see [[User Guides]] if you are not developing scripts for ScriptHookVDotNet(SHVDN).
 
-1. Download a pre-compiled binaries via [the main repository (stable versions)](https://github.com/scripthookvdotnet/scripthookvdotnet-nightly/releases) or [the nightly-release repository (nightly versions)](https://github.com/scripthookvdotnet/scripthookvdotnet-nightly/releases)
+1. Download a pre-compiled set of binaries (.asi and .dll files) via [the main repository (stable versions)](https://github.com/scripthookvdotnet/scripthookvdotnet-nightly/releases) or [the nightly-release repository (nightly versions)](https://github.com/scripthookvdotnet/scripthookvdotnet-nightly/releases)
     - Until the end v3.7.0 is released, you will have to use install the nightly version `v3.6.0-nightly.89` or later, or downgrade the game to v1.0.3179.0 or earlier. `v3.6.0` and `v3.5.1` have [a compatibility issue with the game version v1.0.3258.0 and later game versions](https://github.com/scripthookvdotnet/scripthookvdotnet/issues/1451).
 2. Copy `ScriptHookVDotNet.asi` and `ScriptHookVDotNet2/3.dll` to your GTA V directory
 3. Create a `scripts` folder in your GTA V directory
