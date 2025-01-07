@@ -15,7 +15,8 @@ Note: see [[User Guides]] if you are not developing scripts for ScriptHookVDotNe
 **Hint**: ScriptHookVDotNet supports compiled assemblies as well as C# or VB source files placed in the `scripts` folder in your GTA V directory. If you plan to create new source scripts, you should specify the latest scripting API version by naming the file like `script.3.cs` as more features are available in the v3 API and it can have better performance. If the source file name is like `script.cs` or `script.2.cs`, the script will be executed using the v2 API.
 
 # How to Create a Script Project for ScriptHookVDotNet (using Visual Studio)
-1. Create a new project with "Class Library (.NET Framework)" in Visual C# tab
+1. Create a new project with "Class Library **(.NET Framework)**" in Visual C# tab
+    - You cannot create scripts using "Class Library", as such variant is for .NET 5+ and .NET Core, which SHVDN does not support.
 2. Add a reference to a **stable** version of SHVDN. You can also use [our SHVDN3 nugget package](https://www.nuget.org/packages/scripthookvdotnet3) to add one, as well as manually adding a refecence to a local binary of ScriptHookVDotNet3.dll.
     - Do not use a nightly version to compile scripts against unless you are testing nightly-only features, because the compatibities of them are not guaranteed. We do not offer compatibility support for nightly-only features (suggestions to improve design or bug reports are still welcomed for them).
 
