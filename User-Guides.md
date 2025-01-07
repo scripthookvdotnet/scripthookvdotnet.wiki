@@ -11,7 +11,7 @@
 You can change configs of ScriptHookVDotNet (SHVDN) by editing `ScriptHookVDotNet.ini` at your game directory.
 - For avaiable key names, see [Keys Enum of .NET Framework API Reference](https://learn.microsoft.com/en-us/dotnet/api/system.windows.forms.keys?view=netframework-4.8). Key name values are case-insensitive.
   - For example, if you want to set the console key values to the F5 key, type `ConsoleKey=F5` or `ConsoleKey=f5`. Spaces before and after values are allowed, but ones for key names are not allowed (so you can type like `ConsoleKey= F5 `, but not `ConsoleKey =F5`).
-- Since the commit [`645e88743a86d7dae2dc9789dc9b0a35777e3e5d`](https://github.com/scripthookvdotnet/scripthookvdotnet/commit/645e88743a86d7dae2dc9789dc9b0a35777e3e5d), where all the released nightly versions have this change, key combinations are supported. Use the plus sign to join, like `ShiftKey + F5`.
+- Since the commit [`645e88743a86d7dae2dc9789dc9b0a35777e3e5d`](https://github.com/scripthookvdotnet/scripthookvdotnet/commit/645e88743a86d7dae2dc9789dc9b0a35777e3e5d), where all the released nightly versions have this change but none of the stable v3.6.0 or earlier ones does, key combinations are supported. Use the plus sign to join, like `ShiftKey + F5`.
 ### Available Options
 - ReloadKey
   - Sets the key that immediately reloads the SHVDN runtime. Set to `None` by default.
