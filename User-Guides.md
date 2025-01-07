@@ -1,14 +1,17 @@
 ## Install
-1. Install both the [Microsoft .NET Framework 4.8](https://dotnet.microsoft.com/download/dotnet-framework/net48) (or higher, so skip this on Windows 10) and the [Microsoft Visual C++ Redistributable Package for Visual Studio 2019 (x64)](https://support.microsoft.com/en-us/help/2977003/the-latest-supported-visual-c-downloads).
+1. Install both the [Microsoft .NET Framework 4.8](https://dotnet.microsoft.com/download/dotnet-framework/net48) (or higher, so skip this on Windows 10+) and the [Microsoft Visual C++ Redistributable Package for Visual Studio 2019 (x64)](https://support.microsoft.com/en-us/help/2977003/the-latest-supported-visual-c-downloads).
 2. Download and install the latest [Script Hook V](http://www.dev-c.com/gtav/scripthookv/).
-3. Download [one of archives of pre-built binaries](https://github.com/crosire/scripthookvdotnet/releases) and copy the `ScriptHookVDotNet.asi`, `ScriptHookVDotNet2.dll` and `ScriptHookVDotNet3.dll` files into your game directory. Also copy `ScriptHookVDotNet.ini` if you want to edit the configurations.
-    * Unless you are experiencing compatibility issues with some scripts, you should use the latest version since for more number of script support and improved performance.
+3. Download a pre-compiled set of binaries (.asi and .dll files) via [the main repository (stable versions)](https://github.com/scripthookvdotnet/scripthookvdotnet-nightly/releases) or [the nightly-release repository (nightly versions)](https://github.com/scripthookvdotnet/scripthookvdotnet-nightly/releases)
+    - Until the stable v3.7.0 is released, you will have to use install the nightly version `v3.6.0-nightly.89` or later, or downgrade the game to v1.0.3179.0 or earlier. `v3.6.0` and `v3.5.1` have [a compatibility issue with the game version v1.0.3258.0 and later game versions](https://github.com/scripthookvdotnet/scripthookvdotnet/issues/1451).
+4. Copy the `ScriptHookVDotNet.asi`, `ScriptHookVDotNet2.dll` and `ScriptHookVDotNet3.dll` files into your game directory. Also copy `ScriptHookVDotNet.ini` if you want to edit the configurations.
+    * Unless you are experiencing compatibility issues with some scripts, you should use the latest stable version if you are planning to use a stable one for more number of script support and improved performance.
     * You need to use the ASI file and the DLL files for APIs in an archive of the same version as internal structure can be changed without notices. If you experience some issues by cherry-picking a ASI file and DLL files for APIs, we will not provide support at all.
 
 ## Configs
 You can change configs of ScriptHookVDotNet (SHVDN) by editing `ScriptHookVDotNet.ini` at your game directory.
 - For avaiable key names, see [Keys Enum of .NET Framework API Reference](https://learn.microsoft.com/en-us/dotnet/api/system.windows.forms.keys?view=netframework-4.8). Key name values are case-insensitive.
   - For example, if you want to set the console key values to the F5 key, type `ConsoleKey=F5` or `ConsoleKey=f5`. Spaces before and after values are allowed, but ones for key names are not allowed (so you can type like `ConsoleKey= F5 `, but not `ConsoleKey =F5`).
+- Since the commit `[645e88743a86d7dae2dc9789dc9b0a35777e3e5d](https://github.com/scripthookvdotnet/scripthookvdotnet/commit/645e88743a86d7dae2dc9789dc9b0a35777e3e5d )`, key combinations are supported. Use the plus sign to join, like `ShiftKey + F5`.
 ### Available Options
 - ReloadKey
   - Sets the key that immediately reloads the SHVDN runtime. Set to `None` by default.
