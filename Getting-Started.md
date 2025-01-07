@@ -1,15 +1,23 @@
 Before you can start playing with ScriptHookVDotNet you need some prerequisites:
 * GTA V
 * [ScriptHookV](http://www.dev-c.com/gtav/scripthookv/)
-* [ScriptHookVDotNet SDK](https://github.com/crosire/scripthookvdotnet)
+* [ScriptHookVDotNet SDK](https://github.com/scripthookvdotnet/scripthookvdotnet/releases)
 
-# How to install ScriptHookVDotNet
+# How to install ScriptHookVDotNet to your game
 
-1. Download the latest GitHub revision and compile it using Microsoft Visual Studio
+Note: see [[User Guides]] if you are not developing scripts for ScriptHookVDotNet(SHVDN).
+
+1. Download a pre-compiled binaries via [the main repository (stable versions)](https://github.com/scripthookvdotnet/scripthookvdotnet-nightly/releases) or [the nightly-release repository](https://github.com/scripthookvdotnet/scripthookvdotnet-nightly/releases)
+    - Until the end v3.7.0 is released, you will have to use install the nightly version `v3.6.0-nightly.89` or later, or downgrade the game to v1.0.3179.0 or earlier. `v3.6.0` and `v3.5.1` have [a compatibility issue with the game version v1.0.3258.0 and later game versions](https://github.com/scripthookvdotnet/scripthookvdotnet/issues/1451). You can download [nightly builds in the nightly-release repo](https://github.com/scripthookvdotnet/scripthookvdotnet-nightly/releases).
 2. Copy `ScriptHookVDotNet.asi` and `ScriptHookVDotNet2/3.dll` to your GTA V directory
 3. Create a `scripts` folder in your GTA V directory
 
 **Hint**: ScriptHookVDotNet supports compiled assemblies as well as C# or VB source files placed in the `scripts` folder in your GTA V directory. If you plan to create new source scripts, you should specify the latest scripting API version by naming the file like `script.3.cs` as more features are available in the v3 API and it can have better performance. If the source file name is like `script.cs` or `script.2.cs`, the script will be executed using the v2 API.
+
+# How to Create a Script Project for ScriptHookVDotNet (using Visual Studio)
+1. Create a new project with "Class Library (.NET Framework)" in Visual C# tab
+2. Add a reference to a **stable** version of SHVDN. You can also use [our SHVDN3 nugget package](https://www.nuget.org/packages/scripthookvdotnet3) to add one, as well as manually adding a refecence to a local binary of ScriptHookVDotNet3.dll.
+    - Do not use a nightly version to compile scripts against unless you are testing nightly-only features, because the compatibities of them are not guaranteed. We do not offer compatibility support for nightly-only features (suggestions to improve design or bug reports are still welcomed for them).
 
 # Basic Knowledge
 
