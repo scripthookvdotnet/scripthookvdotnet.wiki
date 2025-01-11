@@ -1,0 +1,4 @@
+## Note for Library Developers
+If you are planning to migrate your library from v2 API to v3 API, it is strongly recommended to use an assembly name different from what were used in the versions of your library built against v2 API. For example, you could use `LemonUI.SHVDN3` for versions for scripts built against v3 API when `LemonUI.SHVDN2` is used for ones for scripts built against v2 API. Since all scripts built against v2 or v3 API are resolved in the same dependency system, assembly resolution conflicts will be occured if the same assembly name is used between the assembly for v3 scripts and that for v2 ones (See #1162 for details).
+
+*TODO: how to migrate to v2 API to v3 API (for concrete methods)*
